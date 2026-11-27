@@ -24,6 +24,11 @@ FISI-UNMSM, 2026-II, Semana 14 (Unidad IV), por Ernesto D. Cancho-Rodríguez. Co
 |---|---|
 | ![Variante A con árbol de activos, pestañas y menús](capturas/cap_14_2_A.png) | ![Variante B con navegación web y URL por activo](capturas/cap_14_2_B.png) |
 
+## Guía y presentación (PDF)
+
+- [Guía de Laboratorio 14](guia/Guia_Lab_14_v3_Clase.pdf)
+- [Presentación de la Sesión 14](presentacion/PPT_Sesion_14.pdf)
+
 ## Contenido
 
 | Carpeta | Qué contiene |
