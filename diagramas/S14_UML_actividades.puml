@@ -1,0 +1,56 @@
+@startuml
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam ArrowColor darkgreen
+skinparam activity {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 13
+}
+skinparam activityDiamond {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+}
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+skinparam partition {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+}
+
+title Diagrama de Actividades de la Evaluacion de Transferencia del Modelo Mental
+start
+:Informar y pedir consentimiento;
+if (¿acepta?) then (sí)
+  :Asignar orden AB o BA y juego de activos;
+  repeat
+    :Presentar la variante;
+    repeat
+      :Realizar tarea T1 a T4;
+      :Verificar por estado y registrar tiempo, errores y canales;
+      :Responder SEQ de 1 a 7;
+    repeat while (¿quedan tareas?) is (sí)
+    :Preguntar el modelo mental;
+  repeat while (¿queda una variante?) is (sí)
+  :Exportar CSV;
+  :Comparar con la imagen del sistema;
+  :Proponer ajuste del modelo conceptual;
+else (no)
+  :No registrar nada;
+endif
+stop
+@enduml

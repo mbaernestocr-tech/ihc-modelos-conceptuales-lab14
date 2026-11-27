@@ -1,0 +1,117 @@
+@startuml
+' =============================================
+' PROTOCOLO v2 (BLANCO, IMPRIMIBLE) DE DIAGRAMA DE COMPONENTES - BATD
+' =============================================
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam Padding 10
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+ 
+' --- NEGRITAS GLOBALES ---
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+ 
+' --- FLECHAS ---
+skinparam ArrowColor darkgreen
+skinparam ArrowFontStyle bold
+ 
+' --- COMPONENTE ---
+skinparam component {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    BorderThickness 2
+}
+ 
+' --- INTERFAZ ---
+skinparam interface {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 12
+}
+ 
+' --- PAQUETE ---
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    BorderThickness 2
+}
+ 
+' --- NODO ---
+skinparam node {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+ 
+' --- DATABASE ---
+skinparam database {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+ 
+' --- CLOUD ---
+skinparam cloud {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+ 
+' --- RECTANGLE (agrupador auxiliar) ---
+skinparam rectangle {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    RoundCorner 10
+}
+ 
+' --- NOTAS ---
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+title Diagrama de Componentes de Investing AI con dos Presentaciones y un Modelo
+package "Presentaciones" {
+  [A: Escritorio simulado] as A
+  [B: Web-first con rutas] as B
+}
+package "Modelo conceptual compartido" {
+  [Operaciones del dominio] as OPS
+  [Estado: lista, alertas, decisiones] as EST
+  [Regla derivada de recomendacion] as REC
+}
+package "Evidencia" {
+  [Registro con consentimiento] as REG
+  [Exportador CSV] as CSV
+}
+database "JSON sinteticos del curso" as DB
+cloud "Notebook en Colab" as NB
+A --> OPS : menu, atajo, clic derecho, arrastrar
+B --> OPS : enlace, boton, formulario
+OPS --> EST : cambia
+OPS --> REC : consulta
+DB --> OPS : activos y predicciones
+OPS --> REG : operacion y canal
+REG --> CSV
+CSV --> NB : analisis
+@enduml

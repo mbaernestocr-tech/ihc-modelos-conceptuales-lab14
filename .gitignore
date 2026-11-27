@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+Thumbs.db
+desktop.ini
+evidencias_auditoria/
+node_modules/
+# exportaciones de los ejercicios HTML con datos de participantes (nunca se suben)
+/html/*.csv
+/html/*.json
+S14_*_P*.csv

@@ -1,0 +1,15 @@
+﻿sitio,region,url,fecha_hora_local,estado,motivo,http,titulo,lang,viewport_meta,lcp_ms,cls,load_ms,peso_kb,peticiones,desborde_px_360,desborde_px_768,desborde_px_1366,botones_enlaces_visibles,objetivos_menor24,enlaces_sin_href_real,landmark_nav,h1,manifest,sw_registrado,texto_len
+BVL,PE,https://www.bvl.com.pe/,2026-11-26T22:24:30,OK,,200,Home General - BVL,es,"width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no",5496,1.173,5755,7169,130,15,90,15,169,33,14,1,7,0,0,7813
+SMV,PE,https://www.smv.gob.pe/,2026-11-26T22:24:46,OK,,200,Superintendencia del Mercado de Valores - SMV - Plataforma del Estado Peruano,es-pe,"width=device-width, initial-scale=1",2060,0.012,3404,1854,28,0,0,0,206,28,34,3,1,0,0,9167
+BCRP,PE,https://www.bcrp.gob.pe/,2026-11-26T22:25:00,OK,,200,,es-es,"width=device-width, initial-scale=1.0",2988,0.058,3619,26760,106,0,0,0,81,19,1,2,0,0,0,3616
+SBS,PE,https://www.sbs.gob.pe/,2026-11-26T22:25:11,OK,,200,Home - Portal SBS,es-ES,"width=device-width,initial-scale=1",2236,0.561,2972,2653,130,0,0,0,109,59,190,1,0,0,0,4317
+BCP,PE,https://www.viabcp.com/,2026-11-26T22:25:24,OK,,200,Banco de Crédito del Perú | ViaBCP,es,"width=device-width, initial-scale=1.0, minimum-scale=1, shrink-to-fit=no",2264,0.033,2519,795,67,0,0,0,111,19,16,0,1,1,0,4663
+Interbank,PE,https://interbank.pe/,2026-11-26T22:25:37,OK,,200,Interbank | Banco Internacional del Perú - Interbank,es-PE,"initial-scale=1.0, width=device-width",5300,1.676,9626,27528,333,0,0,0,58,21,1,15,2,0,2,3574
+BBVA Perú,PE,https://www.bbva.pe/,2026-11-26T22:25:57,OK,,200,El BBVA te da la bienvenida | BBVA Perú,es-PE,"width=device-width, initial-scale=1.0",4640,1.277,10656,3485,292,0,0,0,176,27,5,7,4,1,0,10747
+Yahoo Finance,INT,https://finance.yahoo.com/,2026-11-26T22:26:19,OK,,200,"Yahoo Finance - Stock Market Live, Quotes, Business & Finance News",en-US,"width=device-width, initial-scale=1",3476,0.004,20742,7986,546,0,0,0,434,233,0,3,0,1,1,4207
+Investing.com,INT,https://www.investing.com/,2026-11-26T22:26:51,NO VÁLIDA,"HTTP 403, texto 3, título «»",,,,,,,,,,,,,,,,,,,,
+NYSE,INT,https://www.nyse.com/,2026-11-26T22:27:04,OK,,200,The New York Stock Exchange | NYSE,en,"width=device-width, initial-scale=1, minimum-scale=1",8916,0.072,3222,11099,225,0,0,0,185,124,2,1,4,0,0,8231
+JPX,INT,https://www.jpx.co.jp/,2026-11-26T22:27:18,OK,,200,日本取引所グループ,ja,"width=device-width,initial-scale=1.0",4720,0.124,12833,3623,212,0,0,0,268,133,10,2,0,0,0,5728
+Saudi Exchange,INT,https://www.saudiexchange.sa/,2026-11-26T22:27:42,NO VÁLIDA,"HTTP 403, texto 200, título «Access Denied»",,,,,,,,,,,,,,,,,,,,
+B3,INT,https://www.b3.com.br/,2026-11-26T22:27:57,OK,,200,Para você - b3,pt-BR,"initial-scale=1.0, width=device-width",2164,0.017,5768,19461,105,0,0,0,17,8,0,3,1,0,0,2627
+Interactive Brokers,INT,https://www.interactivebrokers.com/,2026-11-26T22:28:13,OK,,200,Home | Interactive Brokers LLC,en,"width=device-width, initial-scale=1, maximum-scale=5",2168,0.004,4239,3314,74,0,0,0,205,18,24,3,0,0,1,6788

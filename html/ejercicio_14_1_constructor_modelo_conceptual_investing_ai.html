@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es-PE">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14.1 · Constructor de modelo conceptual · Investing AI</title><style>:root{--bg:#fff;--fg:#14171f;--soft:#f4f5f8;--line:#c9ceda;--acc:#0b4aa2;--pos:#0a6b35;--neg:#a3141f;--sel:#dbe8ff}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--fg:#e9ecf3;--soft:#1a1f2a;--line:#3a4356;--acc:#8ab4ff;--pos:#6fdc96;--neg:#ff9aa2;--sel:#24365c}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--fg)}
+.pagina{max-width:1180px;margin:0 auto;padding:12px 16px}h1{font-size:1.35rem;margin:.2rem 0}h2{font-size:1.2rem}h3{font-size:1.05rem;margin:.4rem 0}h4{margin:.5rem 0 .2rem}
+a{color:var(--acc)}button,.boton,select,input,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:32px}
+button,.boton{cursor:pointer;text-decoration:none;display:inline-block}:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button[aria-pressed=true],.chips a[aria-current]{background:var(--sel);font-weight:700}.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.neu{color:var(--fg)}.aviso{border:1px solid var(--line);border-left:4px solid var(--acc);padding:6px 10px;margin:8px 0}
+.ficha div{border-top:1px solid var(--line);padding:5px 0}.ficha dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;opacity:.8}.ficha dd{margin:0}.chispa{width:100%;max-width:460px;height:auto;color:var(--acc)}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top}th{background:var(--soft)}
+label{display:block;margin:6px 0}label input,label select,label textarea{display:block;margin-top:2px;max-width:100%}
+/* A: escritorio simulado */
+.escritorio{border:2px solid var(--line);border-radius:6px;overflow:hidden}.barra-titulo{background:var(--soft);padding:4px 10px;font-size:.85rem;border-bottom:1px solid var(--line)}
+.menubar{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:2px 6px}.menu{position:relative}.menu>button{border:0}.menu ul,.ctx{position:absolute;z-index:20;list-style:none;margin:0;padding:4px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 18px #0004;min-width:220px}
+.ctx{position:fixed}.menu li button,.ctx li button{width:100%;border:0;display:flex;justify-content:space-between;gap:16px;text-align:left}kbd{font-size:.75rem;opacity:.75}
+.toolbar{display:flex;gap:6px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--line);flex-wrap:wrap}.mdi{display:grid;grid-template-columns:minmax(200px,250px) 1fr minmax(220px,280px);gap:6px;padding:6px;background:var(--soft);min-height:430px}
+.vent{background:var(--bg);border:1px solid var(--line);min-width:0}.vent>header{display:flex;justify-content:space-between;align-items:center;padding:2px 8px;border-bottom:1px solid var(--line);font-weight:700;font-size:.85rem}.vent>header button{border:0;min-height:26px}
+.vent .cuerpo{padding:6px 8px;max-height:470px;overflow:auto}.vent ul{list-style:none;margin:0;padding:0}.vent li{display:flex;justify-content:space-between;gap:8px;padding:3px 4px;align-items:center}
+.arbol [role=option]{cursor:default;user-select:none}.arbol [aria-selected=true]{background:var(--sel)}.zona{border:2px dashed var(--line);min-height:60px;padding:4px!important}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}.tab{display:inline-flex;border:1px solid var(--line);border-radius:6px 6px 0 0}.tab button{border:0}.tab.on{background:var(--sel)}
+.estado{border-top:1px solid var(--line);padding:4px 10px;font-size:.85rem;min-height:28px}.velo{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:30;padding:16px}.modal{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 18px;max-width:420px;width:100%}
+/* B: web-first */
+.web{border:1px solid var(--line);border-radius:6px}.urlbar{display:flex;gap:6px;padding:5px 10px;background:var(--soft);border-bottom:1px solid var(--line);overflow:auto}
+.navweb{display:flex;gap:14px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}.navweb a{padding:4px 2px}.navweb a[aria-current]{font-weight:700;border-bottom:3px solid var(--acc)}
+.migas{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:6px 14px;margin:0;font-size:.85rem}.migas li+li::before{content:"› "}.web main{padding:4px 14px 14px;min-height:360px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips a{border:1px solid var(--line);border-radius:99px;padding:4px 12px;text-decoration:none}
+.tarjetas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.tarjetas li{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.toast{position:sticky;bottom:0;background:var(--soft);padding:6px 14px;min-height:32px}
+@media (max-width:820px){.mdi{grid-template-columns:1fr}.vent .cuerpo{max-height:300px}.pagina{padding:8px}}
+
+textarea.big{width:100%;font:13px/1.4 Consolas,monospace}.tres td:first-child{white-space:nowrap}</style></head>
+<body><div class="pagina">
+<h1>14.1 · Constructor del modelo conceptual de Investing AI</h1>
+<p class="aviso">Modelo conceptual (Johnson y Henderson): <b>objetos</b>, sus <b>atributos</b> y <b>operaciones</b>, las <b>relaciones</b> y la <b>terminología</b>. Edite el texto y pulse «Validar». El ejemplo precargado describe el sistema base y trae inconsistencias a propósito: dos son reales, observadas el 26-nov-2026 en una versión del proyecto.</p>
+<h2>1 · Objetos</h2><p>Una línea por objeto: <code>Objeto | atributo1, atributo2 | operacion1, operacion2</code></p>
+<textarea id="obj" class="big" rows="9">Activo | ticker, nombre, grupo, ultimoPrecio | ver, comparar
+ListaSeguimiento | nombre, activos | seguir, dejarDeSeguir, ordenar
+Prediccion | consenso, probabilidad, banda_p10_p90, horizonte | consultar, explicar
+Recomendacion | estado, razon | aceptar, descartar
+Alerta | tipo, umbral, estado | crear, editar, eliminar
+Orden | lado, cantidad, precio |
+Portafolio | nivelRiesgo, pesos | </textarea>
+<h2>2 · Relaciones</h2><p><code>Origen | relación | Destino</code></p>
+<textarea id="rel" class="big" rows="6">Activo | tiene | Prediccion
+Prediccion | fundamenta | Recomendacion
+ListaSeguimiento | agrupa | Activo
+Alerta | vigila | Activo
+Portafolio | contiene | Activo
+Orden | compra o vende | Activo</textarea>
+<h2>3 · Terminología</h2><p><code>Concepto | etiqueta oficial | otras etiquetas que aparecen en la interfaz</code></p>
+<textarea id="ter" class="big" rows="5">ListaSeguimiento | Lista de seguimiento | Watchlist, Vigilancia
+Horizonte | 30 sesiones | 30 días
+Clasificacion | Clasificación binaria de tendencia | Clasificación★
+Mercado | Dashboard de mercado | Dashboard
+Liga | Leaderboard de la liga | Leaderboard</textarea>
+<h2>4 · Los tres modelos de Norman: registre las brechas</h2>
+<div class="tabla"><table class="tres"><thead><tr><th>Concepto</th><th>Modelo de diseño (lo que el equipo pretende)</th><th>Imagen del sistema (lo que la interfaz muestra)</th><th>Modelo mental (lo que la persona dijo)</th><th>Brecha</th></tr></thead><tbody id="norman"></tbody></table></div>
+<p class="fila"><button id="mas">+ Concepto</button><span>La columna del modelo mental solo se llena con evidencia de una persona real.</span></p>
+<div class="fila"><button id="val">Validar modelo</button><button id="ej">Exportar JSON</button><button id="ec">Exportar hallazgos CSV</button><button id="ep">Exportar PlantUML</button></div>
+<h2>Resultado</h2><div id="res" role="status"></div>
+<h2>PlantUML (cuerpos blancos, imprimible)</h2><textarea id="puml" class="big" rows="12" readonly></textarea>
+</div>
+<script>/* ===== NÚCLEO COMÚN · Investing AI · UN solo modelo conceptual, DOS presentaciones =====
+   EN: shared conceptual model (objects + operations). UI layers only call IAI.op(). */
+const IAI = (() => {
+  const D = {"fuente":"JSON sintéticos del sistema base S13 (ernesto-investing-ai-base-s13/data)","activos":{"AAPL":{"nombre":"Apple","grupo":"Magnificas 7","ultimo":355.63,"var1d":1.39,"serie":[350.91,354.48,351.99,348.53,349.93,353.65,358.01,360.79,362.13,354.83,348.49,356.96,356.04,352.55,343.0,340.11,338.39,345.09,343.53,341.58,340.32,330.53,332.09,329.98,331.81,331.4,334.93,336.16,338.18,341.14,338.72,341.88,341.75,339.85,346.72,351.57,352.77,349.54,348.62,338.98,338.56,336.69,340.94,349.78,368.69,350.14,345.79,339.17,332.96,331.09,345.66,348.01,342.6,344.16,338.64,348.84,342.19,347.93,350.77,355.63],"consenso":"BAJA","confianza":"media","prob":0.444,"sube":5,"baja":13,"mediana30":354.32,"p10":345.53,"p90":361.32,"retorno30":-0.37},"MSFT":{"nombre":"Microsoft","grupo":"Magnificas 7","ultimo":521.13,"var1d":1.07,"serie":[546.85,546.68,542.21,539.06,498.18,498.96,505.46,501.94,501.08,498.65,493.03,494.88,495.26,483.33,486.48,462.97,469.52,481.04,477.15,467.63,466.9,459.08,459.06,460.18,452.74,459.5,476.03,476.78,475.53,484.5,490.58,483.2,485.26,483.77,476.98,472.32,500.65,528.16,530.13,525.14,530.7,527.28,529.23,531.97,535.26,506.96,507.9,505.6,504.61,501.97,516.01,508.76,515.78,509.16,514.59,517.63,513.85,519.46,515.59,521.13],"consenso":"SUBE","confianza":"media","prob":0.548,"sube":14,"baja":4,"mediana30":514.08,"p10":509.28,"p90":526.69,"retorno30":-1.35},"NVDA":{"nombre":"NVIDIA","grupo":"Magnificas 7","ultimo":173.73,"var1d":0.62,"serie":[141.12,140.61,148.63,153.84,148.13,145.67,144.89,144.17,144.78,142.1,147.15,153.85,155.19,158.37,158.46,158.12,165.64,173.38,174.49,169.45,170.89,172.25,171.04,168.56,171.03,172.13,177.31,181.07,179.31,178.64,176.73,173.27,171.99,174.98,177.15,174.91,176.29,171.68,170.64,169.91,165.32,164.82,168.24,177.38,177.63,175.76,174.73,174.91,178.28,184.71,192.3,188.97,188.4,189.13,183.63,182.94,185.22,190.32,172.66,173.73],"consenso":"SUBE","confianza":"alta","prob":0.641,"sube":17,"baja":1,"mediana30":178.82,"p10":175.69,"p90":187.57,"retorno30":2.93},"TSLA":{"nombre":"Tesla","grupo":"Magnificas 7","ultimo":390.84,"var1d":0.72,"serie":[350.07,353.27,362.72,371.49,365.52,375.51,378.66,396.61,391.22,385.11,469.49,479.66,469.51,457.98,458.07,446.48,464.8,482.39,485.6,458.29,462.78,453.77,449.66,449.83,426.68,446.98,455.76,446.31,445.26,432.87,431.04,427.34,417.61,417.03,426.44,430.28,432.74,412.48,403.71,398.22,406.92,406.54,417.71,448.63,495.32,486.37,474.84,457.84,462.68,465.8,462.48,447.81,437.0,440.18,437.43,422.23,415.81,408.66,388.04,390.84],"consenso":"BAJA","confianza":"media","prob":0.432,"sube":3,"baja":15,"mediana30":377.5,"p10":367.08,"p90":405.96,"retorno30":-3.41},"BVN":{"nombre":"Compania de Minas Buenaventura","grupo":"Mineras con operaciones en Peru","ultimo":26.1,"var1d":0.42,"serie":[20.37,20.83,21.03,20.58,20.04,18.66,19.71,19.88,20.93,20.84,21.54,21.23,21.34,21.13,21.16,21.14,21.83,22.59,22.3,22.72,22.88,22.31,24.1,24.31,24.57,25.24,25.36,25.95,26.06,26.75,27.39,26.91,26.39,26.93,27.01,25.81,26.35,27.1,28.28,29.11,29.65,29.9,29.44,30.52,30.1,27.32,25.82,26.28,26.81,26.86,27.43,28.27,27.74,28.1,28.17,27.31,26.41,25.68,25.99,26.1],"consenso":"SUBE","confianza":"media","prob":0.553,"sube":14,"baja":4,"mediana30":26.47,"p10":25.88,"p90":27.32,"retorno30":1.42},"SCCO":{"nombre":"Southern Copper","grupo":"Mineras con operaciones en Peru","ultimo":172.61,"var1d":-1.38,"serie":[152.22,155.54,155.42,154.85,154.77,142.61,151.41,147.17,149.84,148.59,159.35,159.59,164.53,162.1,162.03,167.36,171.89,176.76,178.84,179.6,182.14,179.02,188.22,185.51,188.54,193.4,195.63,196.97,196.97,197.36,199.0,191.6,188.62,191.9,195.12,189.92,194.18,197.66,197.22,194.99,203.06,201.92,205.1,222.38,220.86,208.26,196.81,201.02,201.28,205.81,199.45,201.28,197.58,198.0,195.13,187.36,182.24,180.13,175.02,172.61],"consenso":"SUBE","confianza":"alta","prob":0.582,"sube":17,"baja":1,"mediana30":179.8,"p10":174.37,"p90":187.08,"retorno30":4.17},"SPY":{"nombre":"SPDR S&P 500 ETF","grupo":"ETF globales y Peru","ultimo":759.81,"var1d":0.48,"serie":[727.95,730.42,742.62,745.0,734.72,732.88,740.62,741.37,740.44,737.16,749.72,760.34,759.74,758.15,752.53,745.64,752.34,766.09,766.81,758.72,758.6,753.73,754.21,747.05,745.37,750.33,757.9,762.76,760.7,764.73,764.25,766.89,761.27,765.02,771.4,770.34,781.07,779.67,782.33,772.13,779.22,776.95,788.95,803.51,813.87,793.62,789.55,786.59,788.36,787.25,795.61,791.98,783.75,786.68,776.59,772.6,765.88,769.87,756.17,759.81],"consenso":"SUBE","confianza":"alta","prob":0.612,"sube":16,"baja":2,"mediana30":772.36,"p10":764.2,"p90":781.69,"retorno30":1.65},"QQQ":{"nombre":"Invesco QQQ (Nasdaq-100)","grupo":"ETF globales y Peru","ultimo":690.38,"var1d":2.26,"serie":[631.72,635.17,651.68,658.46,644.84,642.57,652.71,653.65,652.69,648.07,668.28,682.36,682.29,682.07,677.86,669.36,681.36,697.5,697.78,686.44,687.45,684.19,681.01,674.19,673.86,680.51,686.85,693.22,693.32,698.23,696.02,695.13,687.87,691.84,696.58,694.43,706.46,703.98,706.72,697.08,706.56,703.39,716.14,733.64,749.05,724.13,722.82,722.39,724.99,728.8,734.68,728.63,721.84,724.13,710.76,699.97,692.83,701.52,675.15,690.38],"consenso":"SUBE","confianza":"alta","prob":0.638,"sube":18,"baja":0,"mediana30":700.8,"p10":686.81,"p90":708.04,"retorno30":1.51},"EPU":{"nombre":"iShares MSCI Peru and Global Exposure ETF","grupo":"ETF globales y Peru","ultimo":81.82,"var1d":-1.55,"serie":[69.69,71.04,71.54,71.85,69.27,65.66,68.46,67.77,68.35,67.99,71.23,71.31,72.19,71.67,71.95,72.54,73.75,75.4,77.06,78.06,78.86,77.17,79.71,80.01,81.09,82.4,83.57,84.01,84.11,85.21,86.81,85.58,84.84,85.74,86.59,84.06,85.85,86.95,88.56,88.5,89.92,90.09,90.14,94.95,94.83,89.21,86.63,87.16,87.56,88.94,89.09,89.96,88.46,88.61,88.03,86.16,84.22,83.04,83.11,81.82],"consenso":"SUBE","confianza":"media","prob":0.568,"sube":15,"baja":3,"mediana30":83.3,"p10":81.48,"p90":84.7,"retorno30":1.81}}};                       // JSON sintéticos del curso (recorte trazable)
+  const T = D.activos;                               // {ticker: {...}}
+  const TICKERS = Object.keys(T);
+  const nuevoEstado = () => ({ lista: ['AAPL'], alertas: [], decisiones: {}, deshacer: [], vistos: [] });
+  let S = nuevoEstado(), oyentes = [], ctx = { variante: 'A', tarea: 'libre', t0: null, consentimiento: false };
+  const REG = [];                                    // eventos (solo con consentimiento)
+  const sesion = 'S-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+
+  /* ---------- Recomendación DERIVADA (declarada): no es salida de un modelo ni asesoría ---------- */
+  function recomendacion(t) {
+    const a = T[t], sube = a.consenso === 'SUBE', regSube = a.retorno30 > 0;
+    if (a.confianza === 'baja') return { texto: 'Evidencia débil', clase: 'neu', razon: 'Confianza baja del consenso de clasificadores.' };
+    if (sube && regSube) return { texto: 'Señales a favor', clase: 'pos', razon: 'Clasificadores: SUBE; regresión: retorno proyectado positivo.' };
+    if (!sube && !regSube) return { texto: 'Señales en contra', clase: 'neg', razon: 'Clasificadores: BAJA; regresión: retorno proyectado negativo.' };
+    return { texto: 'Señales en conflicto', clase: 'neu', razon: 'Clasificadores y regresión no coinciden: revisar antes de decidir.' };
+  }
+
+  function registrar(operacion, objeto, canal, ok = true) {
+    if (!ctx.consentimiento) return;
+    REG.push({ session_id: sesion, variant: ctx.variante, task: ctx.tarea, operation: operacion, object: objeto || '', channel: canal,
+      elapsed_ms: Math.round(performance.now() - (ctx.t0 ?? performance.now())), success: ok ? 1 : 0, errors: ok ? 0 : 1,
+      view: location.hash || 'sin-ruta', recorded_at_utc: new Date().toISOString() });
+  }
+  const copia = () => JSON.stringify({ lista: S.lista, alertas: S.alertas, decisiones: S.decisiones });
+  function mutar(fn) { S.deshacer.push(copia()); fn(); }
+
+  /* ---------- OPERACIONES del modelo (idénticas en A y en B) ---------- */
+  const OPS = {
+    ver(t) { if (!T[t]) return 'Activo inexistente'; if (S.vistos.at(-1) !== t) S.vistos.push(t); },
+    seguir(t) { if (!T[t]) return 'Activo inexistente'; if (S.lista.includes(t)) return t + ' ya está en la lista'; mutar(() => S.lista.push(t)); },
+    dejarDeSeguir(t) { if (!S.lista.includes(t)) return t + ' no está en la lista'; mutar(() => S.lista = S.lista.filter(x => x !== t)); },
+    crearAlerta(t, { tipo, umbral }) {
+      const u = Number(String(umbral).replace(',', '.'));
+      if (!T[t]) return 'Elija un activo';
+      if (!(u > 0)) return 'El umbral debe ser un número mayor que 0';
+      if (tipo === 'sobre' && u <= T[t].ultimo) return 'Para «precio sobre», el umbral debe superar el último precio (' + fmt(T[t].ultimo) + ')';
+      if (tipo === 'bajo' && u >= T[t].ultimo) return 'Para «precio bajo», el umbral debe ser menor que el último precio (' + fmt(T[t].ultimo) + ')';
+      mutar(() => S.alertas.push({ id: Date.now() + Math.random(), t, tipo, umbral: u }));
+    },
+    eliminarAlerta(id) { const n = S.alertas.length; mutar(() => S.alertas = S.alertas.filter(a => String(a.id) !== String(id))); if (S.alertas.length === n) return 'Alerta inexistente'; },
+    decidir(t, decision) { if (!T[t]) return 'Activo inexistente'; mutar(() => S.decisiones[t] = decision); },
+    deshacer() { const p = S.deshacer.pop(); if (!p) return 'No hay nada que deshacer'; Object.assign(S, JSON.parse(p)); }
+  };
+  const OBJ = { ver: 'Activo', seguir: 'ListaSeguimiento', dejarDeSeguir: 'ListaSeguimiento', crearAlerta: 'Alerta', eliminarAlerta: 'Alerta', decidir: 'Recomendacion', deshacer: 'Historial' };
+  function op(nombre, canal, ...args) {
+    const err = OPS[nombre](...args) || null;
+    const quien = typeof args[0] === 'string' && T[args[0]] ? ':' + args[0] : '';
+    registrar(nombre, OBJ[nombre] + quien, canal, !err);
+    oyentes.forEach(f => f({ nombre, canal, args, err }));
+    return err;
+  }
+
+  /* ---------- utilidades de presentación ---------- */
+  const fmt = n => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(n);
+  const pct = n => (n > 0 ? '▲ +' : n < 0 ? '▼ ' : '■ ') + new Intl.NumberFormat('es-PE', { maximumFractionDigits: 2 }).format(n) + ' %';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function chispa(t, w = 220, h = 52) {
+    const v = T[t].serie, min = Math.min(...v), max = Math.max(...v);
+    const p = v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 4 - (y - min) / (max - min || 1) * (h - 8)).toFixed(1)}`).join(' ');
+    return `<svg class="chispa" viewBox="0 0 ${w} ${h}" role="img" aria-label="${t}: ${v.length} cierres sintéticos, mínimo ${fmt(min)}, máximo ${fmt(max)}"><polyline points="${p}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  }
+  function fichaPrediccion(t) {
+    const a = T[t], r = recomendacion(t), d = S.decisiones[t];
+    return `<dl class="ficha"><div><dt>Último precio (sintético)</dt><dd>${fmt(a.ultimo)} <span class="${a.var1d >= 0 ? 'pos' : 'neg'}">${pct(a.var1d)} 1 sesión</span></dd></div>
+    <div><dt>Clasificación a 30 sesiones</dt><dd><strong>${a.consenso === 'SUBE' ? '▲ SUBE' : '▼ BAJA'}</strong> · votos ${a.sube} SUBE / ${a.baja} BAJA · P(sube) media ${Math.round(a.prob * 100)} % · confianza ${a.confianza}</dd></div>
+    <div><dt>Regresión a 30 sesiones</dt><dd>mediana ${fmt(a.mediana30)} (banda p10–p90: ${fmt(a.p10)} a ${fmt(a.p90)}) · ${pct(a.retorno30)}</dd></div>
+    <div><dt>Recomendación (regla derivada, no es asesoría)</dt><dd><strong class="${r.clase}">${r.texto}</strong> — ${r.razon}${d ? ` <em>Su decisión: ${d}.</em>` : ''}</dd></div></dl>`;
+  }
+  const textoAlerta = a => `${a.t}: precio ${a.tipo === 'sobre' ? 'sobre' : 'bajo'} ${fmt(a.umbral)}`;
+
+  /* ---------- CSV seguro (evita inyección de fórmulas) ---------- */
+  function csv(filas, columnas) {
+    const c = columnas || Object.keys(filas[0] || {});
+    const q = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s) && isNaN(Number(s))) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    return [c.join(','), ...filas.map(f => c.map(k => q(f[k])).join(','))].join('\r\n');
+  }
+  function descargar(nombre, texto, tipo = 'text/csv;charset=utf-8') {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + texto], { type: tipo })); a.download = nombre; document.body.append(a); a.click(); a.remove();
+  }
+  const COLS = ['session_id', 'variant', 'task', 'operation', 'object', 'channel', 'elapsed_ms', 'success', 'errors', 'view', 'recorded_at_utc'];
+  return { D, T, TICKERS, op, registrar, recomendacion, fmt, pct, esc, chispa, fichaPrediccion, textoAlerta, csv, descargar, COLS, REG, ctx, sesion,
+    get S() { return S; }, reiniciar() { S = nuevoEstado(); }, alCambiar(f) { oyentes.push(f); } };
+})();
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const filas = id => $(id).value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(c => c[0]);
+  const lista = s => (s || '').split(',').map(x => x.trim()).filter(Boolean);
+  let norman = [
+    ['Recomendación', 'Regla derivada de dos señales; no es asesoría', 'Texto «Señales a favor/en contra/en conflicto» con su razón', '', 'sin evidencia'],
+    ['Horizonte de la predicción', '30 sesiones bursátiles', 'Menú «Regresión 30 días»; título «30 sesiones»', '', 'sin evidencia'],
+    ['Persistencia de la lista', 'En el navegador de la persona', 'No se indica dónde se guarda', '', 'sin evidencia']];
+  function pintaNorman() {
+    $('#norman').innerHTML = norman.map((f, i) => '<tr>' + [0, 1, 2, 3].map(j => `<td><textarea rows="2" aria-label="fila ${i + 1} columna ${j + 1}" data-i="${i}" data-j="${j}">${IAI.esc(f[j])}</textarea></td>`).join('') +
+      `<td><select data-i="${i}" data-j="4" aria-label="brecha fila ${i + 1}">${['sin evidencia', 'ninguna', 'media', 'alta'].map(o => `<option ${o === f[4] ? 'selected' : ''}>${o}</option>`).join('')}</select></td></tr>`).join('');
+  }
+  $('#norman').oninput = e => norman[e.target.dataset.i][e.target.dataset.j] = e.target.value;
+  $('#mas').onclick = () => { norman.push(['', '', '', '', 'sin evidencia']); pintaNorman(); };
+  function modelo() {
+    return { objetos: filas('#obj').map(c => ({ nombre: c[0], atributos: lista(c[1]), operaciones: lista(c[2]) })),
+      relaciones: filas('#rel').map(c => ({ origen: c[0], relacion: c[1] || '', destino: c[2] || '' })),
+      terminos: filas('#ter').map(c => ({ concepto: c[0], oficial: c[1] || '', otras: lista(c[2]) })), norman };
+  }
+  function validar(m) {
+    const H = [], add = (regla, severidad, elemento, detalle) => H.push({ regla, severidad, elemento, detalle });
+    const nombres = m.objetos.map(o => o.nombre);
+    nombres.filter((n, i) => nombres.indexOf(n) !== i).forEach(n => add('Objeto duplicado', 'alta', n, 'El mismo objeto aparece dos veces'));
+    m.objetos.forEach(o => {
+      if (!o.operaciones.length) add('Objeto sin operaciones', 'media', o.nombre, 'La persona no puede hacer nada con él');
+      if (!o.atributos.length) add('Objeto sin atributos', 'baja', o.nombre, 'No se define qué se ve de él');
+      if (!m.relaciones.some(r => r.origen === o.nombre || r.destino === o.nombre)) add('Objeto aislado', 'media', o.nombre, 'No se relaciona con ningún otro');
+    });
+    m.relaciones.forEach(r => [r.origen, r.destino].forEach(x => { if (!nombres.includes(x)) add('Relación a objeto inexistente', 'alta', x || '(vacío)', `${r.origen} ${r.relacion} ${r.destino}`); }));
+    const verbos = {}; m.objetos.forEach(o => o.operaciones.forEach(v => (verbos[v] ||= []).push(o.nombre)));
+    const sinonimos = [['eliminar', 'descartar', 'quitar', 'borrar', 'dejarDeSeguir'], ['crear', 'agregar', 'añadir', 'seguir']];
+    sinonimos.forEach(g => { const u = g.filter(v => verbos[v]); if (u.length > 1) add('Verbos parecidos', 'baja', u.join(', '), 'Confirme que significan cosas distintas; si no, use uno'); });
+    m.terminos.forEach(t => { if (t.otras.length) add('Un concepto con varias etiquetas', /30 d/i.test(t.otras.join()) ? 'alta' : 'media', t.concepto, `Oficial «${t.oficial}»; también «${t.otras.join('», «')}»`); });
+    const et = {}; m.terminos.forEach(t => [t.oficial, ...t.otras].forEach(e => (et[e.toLowerCase()] ||= new Set()).add(t.concepto)));
+    Object.entries(et).filter(([, s]) => s.size > 1).forEach(([e, s]) => add('Una etiqueta para varios conceptos', 'alta', e, [...s].join(', ')));
+    m.norman.filter(f => f[0] && (f[4] === 'media' || f[4] === 'alta')).forEach(f => add('Brecha entre modelos (Norman)', f[4], f[0], f[3] ? 'Evidencia: ' + f[3] : 'Falta la evidencia de la persona'));
+    return H;
+  }
+  function plantuml(m) {
+    const L = ['@startuml', "' Estilo imprimible: cuerpos blancos", 'skinparam backgroundColor #FFFFFF', 'skinparam shadowing false', 'skinparam monochrome false', 'skinparam class {', '  BackgroundColor #FFFFFF', '  HeaderBackgroundColor #FFFFFF', '  BorderColor #1F3864', '  ArrowColor #1F3864', '}', 'hide circle', 'title Modelo conceptual · Investing AI'];
+    m.objetos.forEach(o => L.push(`class ${o.nombre.replace(/\W/g, '_')} {`, ...o.atributos.map(a => '  ' + a), '  --', ...o.operaciones.map(v => '  ' + v + '()'), '}'));
+    m.relaciones.forEach(r => L.push(`${r.origen.replace(/\W/g, '_')} --> ${r.destino.replace(/\W/g, '_')} : ${r.relacion}`));
+    return L.concat('@enduml').join('\n');
+  }
+  let ult = [];
+  function ejecutar() {
+    const m = modelo(); ult = validar(m);
+    $('#res').innerHTML = `<p><b>${m.objetos.length}</b> objetos · <b>${m.relaciones.length}</b> relaciones · <b>${ult.length}</b> hallazgos por revisar (reglas automáticas: no sustituyen la evaluación con personas)</p><div class="tabla"><table><thead><tr><th>Regla</th><th>Severidad</th><th>Elemento</th><th>Detalle</th></tr></thead><tbody>${ult.map(h => `<tr><td>${h.regla}</td><td>${h.severidad}</td><td>${IAI.esc(h.elemento)}</td><td>${IAI.esc(h.detalle)}</td></tr>`).join('')}</tbody></table></div>`;
+    $('#puml').value = plantuml(m); return m;
+  }
+  $('#val').onclick = ejecutar;
+  $('#ej').onclick = () => IAI.descargar('S14_modelo_conceptual.json', JSON.stringify(ejecutar(), null, 2), 'application/json');
+  $('#ec').onclick = () => { ejecutar(); IAI.descargar('S14_hallazgos_modelo_conceptual.csv', IAI.csv(ult, ['regla', 'severidad', 'elemento', 'detalle'])); };
+  $('#ep').onclick = () => IAI.descargar('S14_modelo_conceptual.puml', plantuml(ejecutar()), 'text/plain');
+  pintaNorman(); ejecutar();
+})();
+</script></body></html>

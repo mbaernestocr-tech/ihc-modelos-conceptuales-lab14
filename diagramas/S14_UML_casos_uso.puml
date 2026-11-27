@@ -1,0 +1,61 @@
+@startuml
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam ArrowColor darkgreen
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+skinparam usecase {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 12
+}
+skinparam rectangle {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    RoundCorner 10
+}
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+title Diagrama de Casos de Uso del Laboratorio de Modelos Conceptuales de Investing AI
+left to right direction
+actor "Estudiante analista" as E
+actor "Participante" as P
+actor "Docente" as Doc
+rectangle "Laboratorio 14" {
+  usecase "Construir modelo conceptual" as U1
+  usecase "Detectar inconsistencias de terminos" as U2
+  usecase "Usar Investing AI en escritorio y web" as U3
+  usecase "Registrar acciones con consentimiento" as U4
+  usecase "Medir transferencia del modelo mental" as U5
+  usecase "Analizar resultados en Colab" as U6
+  usecase "Ajustar la propuesta final" as U7
+}
+E --> U1
+E --> U3
+E --> U6
+E --> U7
+P --> U5
+Doc --> U7
+U1 ..> U2 : <<include>>
+U5 ..> U4 : <<include>>
+U5 ..> U3 : <<include>>
+@enduml

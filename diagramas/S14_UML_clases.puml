@@ -1,0 +1,155 @@
+@startuml
+' =============================================
+' PROTOCOLO v2 (BLANCO, IMPRIMIBLE) DE DIAGRAMA DE CLASES - BATD
+' =============================================
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam Padding 10
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+
+' --- NEGRITAS GLOBALES ---
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+
+' --- FLECHAS ---
+skinparam ArrowColor darkgreen
+skinparam ArrowFontStyle bold
+skinparam ArrowFontColor black
+
+' --- CLASE ---
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    AttributeFontColor black
+    AttributeFontSize 12
+    AttributeFontStyle plain
+    StereotypeFontColor #333333
+    StereotypeFontSize 12
+    StereotypeFontStyle italic
+    HeaderBackgroundColor #FFFFFF
+    BorderThickness 2
+}
+
+' --- INTERFAZ ---
+skinparam interface {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+' --- CLASE ABSTRACTA ---
+skinparam abstract {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    HeaderBackgroundColor #FFFFFF
+}
+
+' --- ENUMERACIÓN ---
+skinparam enum {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    AttributeFontColor black
+    AttributeFontSize 12
+}
+
+' --- PAQUETE ---
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    BorderThickness 2
+}
+
+' --- NOTAS ---
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+' --- LEYENDA ---
+skinparam legendBackgroundColor #FFFFFF
+skinparam legendBorderColor black
+skinparam legendFontColor black
+skinparam legendFontSize 12
+
+title Diagrama de Clases del Modelo Conceptual de Investing AI
+left to right direction
+class Activo {
+  + ticker : String
+  + nombre : String
+  + grupo : String
+  + ultimoPrecio : Decimal
+  + ver() : void
+}
+class Prediccion {
+  + consenso : Sentido
+  + probSube : Decimal
+  + medianaPrecio30 : Decimal
+  + bandaP10P90 : Rango
+  + horizonteSesiones : int = 30
+}
+class Recomendacion {
+  + estado : String
+  + razon : String
+  + aceptar() : void
+  + descartar() : void
+}
+class ListaSeguimiento {
+  + seguir(a : Activo) : void
+  + dejarDeSeguir(a : Activo) : void
+}
+class Alerta {
+  + tipo : TipoAlerta
+  + umbral : Decimal
+  + crear() : void
+  + eliminar() : void
+}
+class Presentacion <<abstract>> {
+  + mostrar() : void
+  + invocar(op : Operacion, canal : Canal) : void
+}
+class EscritorioSimulado {
+  + menu() : void
+  + atajo() : void
+  + clicDerecho() : void
+  + arrastrar() : void
+}
+class WebFirst {
+  + enrutar(url : String) : void
+  + atras() : void
+  + marcador() : void
+}
+enum Sentido {
+  SUBE
+  BAJA
+}
+enum TipoAlerta {
+  SOBRE
+  BAJO
+}
+Activo "1" *-- "1" Prediccion : tiene
+Prediccion "1" --> "1" Recomendacion : fundamenta
+ListaSeguimiento "1" o-- "0..*" Activo : agrupa
+Alerta "0..*" --> "1" Activo : vigila
+Prediccion ..> Sentido
+Alerta ..> TipoAlerta
+Presentacion <|-- EscritorioSimulado
+Presentacion <|-- WebFirst
+Presentacion ..> Activo : presenta
+@enduml

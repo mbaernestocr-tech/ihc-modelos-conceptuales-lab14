@@ -1,0 +1,89 @@
+@startuml
+' =============================================
+' PROTOCOLO v2 (BLANCO, IMPRIMIBLE) DE DIAGRAMA DE SECUENCIA - BATD
+' =============================================
+skinparam actorStyle awesome
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam BoxPadding 15
+skinparam ParticipantPadding 20
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+
+' --- NEGRITAS GLOBALES ---
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam sequenceGroupHeaderFontStyle bold
+
+' --- SECUENCIA Y FLECHAS ---
+skinparam sequence {
+    ArrowColor darkgreen
+    LifeLineBorderColor black
+    LifeLineBorderThickness 2.5
+    LifeLineBackgroundColor #FFFFFF
+    GroupBorderColor black
+    GroupBodyBackgroundColor #FFFFFF
+    GroupHeaderFontColor black
+    GroupBackgroundColor #FFFFFF
+}
+
+' --- PARTICIPANTES ---
+skinparam participant {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+' --- ACTOR ---
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+' --- DATABASE ---
+skinparam database {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+' --- NOTAS ---
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+title Diagrama de Secuencia de la Navegacion Web con Estado en la URL frente al Evento de Ventana
+actor "Persona" as U
+participant "Navegador" as N
+participant "Vista web (B)" as W
+participant "Ventana simulada (A)" as D
+participant "Modelo (IAI.op)" as M
+group B: el estado de vista viaja en la URL
+  U -> W : pulsa enlace NVDA
+  W -> N : cambia a #/activo/NVDA
+  N -> W : hashchange
+  W -> M : op("ver", "enlace", NVDA)
+  W --> U : pagina, titulo y migas
+  U -> N : boton Atras
+  N -> W : hashchange (URL anterior)
+  W --> U : restaura la vista anterior
+end
+group A: el estado de vista vive en la ventana
+  U -> D : doble clic en NVDA
+  D -> M : op("ver", "doble_clic", NVDA)
+  D --> U : abre pestana (la URL no cambia)
+  U -> D : Ctrl+Z
+  D -> M : op("deshacer", "atajo")
+  D --> U : revierte el ultimo cambio de datos
+end
+@enduml

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Si usa este material, cítelo así."
+title: "Modelos conceptuales: escritorio frente a web — Laboratorio 14 de IHC"
+authors:
+  - family-names: "Cancho-Rodríguez"
+    given-names: "Ernesto D."
+date-released: "2026-11-27"
+license: CC-BY-4.0
+repository-code: "https://github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14"
+url: "https://mbaernestocr-tech.github.io/ihc-modelos-conceptuales-lab14/"
+keywords: [conceptual-models, mental-models, hci, web, desktop, education]
